@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODM Arena | Global Tournament Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">CODM<span>ARENA</span></div>
+        <nav>
+            <a href="#tournaments">Tournaments</a>
+            <a href="#bracket">Bracket</a>
+            <button class="btn-primary" onclick="openCreateModal()">+ Host Tournament</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">SEASON 2026 WORLD CIRCUIT</span>
+            <h1>COMPETE GLOBALLY.<br>CLAIM THE GLORY.</h1>
+            <p>Join automated Call of Duty: Mobile tournaments across all regions. Solo, Duo, and 5v5 Squad brackets with instant verification.</p>
+            <a href="#tournaments" class="btn-cta">Explore Tournaments</a>
+        </div>
+    </section>
+
+    <!-- Tournament List -->
+    <main class="container" id="tournaments">
+        <div class="section-header">
+            <h2>Active & Upcoming Tournaments</h2>
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTournaments('all')">All Modes</button>
+                <button class="filter-btn" onclick="filterTournaments('Search & Destroy')">SnD 5v5</button>
+                <button class="filter-btn" onclick="filterTournaments('Battle Royale')">Battle Royale</button>
+                <button class="filter-btn" onclick="filterTournaments('Hardpoint')">Hardpoint</button>
+            </div>
+        </div>
+
+        <div class="tournament-grid" id="tournamentGrid">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Interactive Bracket Section -->
+    <section class="bracket-section" id="bracket">
+        <div class="container">
+            <h2>Live Match Bracket</h2>
+            <p class="subtitle">Global Finals: Search & Destroy 5v5</p>
+            
+            <div class="bracket-tree">
+                <!-- Semifinals -->
+                <div class="bracket-round">
+                    <div class="round-title">Semifinals</div>
+                    <div class="match-card">
+                        <div class="team winner"><span>Tribe Gaming</span> <b>3</b></div>
+                        <div class="team"><span>Luminosity</span> <b>1</b></div>
+                    </div>
+                    <div class="match-card">
+                        <div class="team winner"><span>Q9 Esports</span> <b>3</b></div>
+                        <div class="team"><span>Team Vitality</span> <b>2</b></div>
+                    </div>
+                </div>
+
+                <!-- Grand Final -->
+                <div class="bracket-round">
+                    <div class="round-title">Grand Final</div>
+                    <div class="match-card final">
+                        <div class="team"><span>Tribe Gaming</span> <b>-</b></div>
+                        <div class="team"><span>Q9 Esports</span> <b>-</b></div>
+                    </div>
+                </div>
+
+                <!-- Winner Display -->
+                <div class="bracket-round">
+                    <div class="round-title">Champion</div>
+                    <div class="champion-box">
+                        <div class="trophy">🏆</div>
+                        <p>Pending Match</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="regModal">
+        <div class="modal">
+            <h3 id="modalTourneyTitle">Register for Tournament</h3>
+            <form id="regForm" onsubmit="handleRegistration(event)">
+                <input type="hidden" id="regTourneyId">
+                <div class="form-group">
+                    <label>CODM In-Game Name (IGN)</label>
+                    <input type="text" id="regIgn" placeholder="e.g. Ghost_07" required>
+                </div>
+                <div class="form-group">
+                    <label>CODM UID</label>
+                    <input type="text" id="regUid" placeholder="e.g. 6749283719284729" required>
+                </div>
+                <div class="form-group">
+                    <label>Discord Tag (for match room code)</label>
+                    <input type="text" id="regDiscord" placeholder="e.g. username#0000" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('regModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Confirm Slot</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Tournament Modal -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal">
+            <h3>Host a Tournament</h3>
+            <form id="createForm" onsubmit="handleCreateTournament(event)">
+                <div class="form-group">
+                    <label>Tournament Title</label>
+                    <input type="text" id="createTitle" placeholder="e.g. North America SnD Clash" required>
+                </div>
+                <div class="form-group">
+                    <label>Game Mode</label>
+                    <select id="createMode">
+                        <option value="Search & Destroy">Search & Destroy (5v5)</option>
+                        <option value="Battle Royale">Battle Royale (Squads)</option>
+                        <option value="Hardpoint">Hardpoint (5v5)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Prize Pool ($)</label>
+                    <input type="number" id="createPrize" placeholder="500" required>
+                </div>
+                <div class="form-group">
+                    <label>Max Teams</label>
+                    <input type="number" id="createMaxSlots" placeholder="16" min="2" max="64" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('createModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
