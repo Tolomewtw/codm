@@ -146,6 +146,377 @@
         </div>
     </div>
 
+
+<style>:root {
+    --bg-dark: #0a0b0e;
+    --card-bg: #13161c;
+    --border: #232834;
+    --primary: #f59e0b;
+    --primary-hover: #d97706;
+    --accent: #00e5ff;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Teko', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(10, 11, 14, 0.95);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navbar nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.navbar nav a:hover {
+    color: var(--text-main);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-cta {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.25rem;
+    padding: 6px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-primary, .btn-cta {
+    background-color: var(--primary);
+    color: #000;
+    font-weight: 700;
+}
+
+.btn-primary:hover, .btn-cta:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+}
+
+/* Hero */
+.hero {
+    padding: 100px 8% 80px;
+    background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.15), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(0, 229, 255, 0.08), transparent 40%);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.badge {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Container */
+.container {
+    padding: 60px 8%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    color: #fff;
+    border-color: var(--primary);
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Tournament Grid */
+.tournament-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.tourney-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.tourney-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.5);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.tourney-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0, 229, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.tourney-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.tourney-meta {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.tourney-meta li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.tourney-meta li span {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Bracket Section */
+.bracket-section {
+    background-color: #0e1015;
+    padding: 60px 8%;
+    border-top: 1px solid var(--border);
+}
+
+.bracket-section h2 {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+.bracket-tree {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+.bracket-round {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-width: 220px;
+}
+
+.round-title {
+    font-family: 'Teko', sans-serif;
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.match-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.team {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.team:last-child {
+    border-bottom: none;
+}
+
+.team.winner {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.champion-box {
+    text-align: center;
+    padding: 20px;
+    background: var(--card-bg);
+    border: 1px dashed var(--primary);
+    border-radius: 8px;
+}
+
+.champion-box .trophy {
+    font-size: 2.5rem;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+}
+
+.modal h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 4px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}</style>
+    
     <script src="app.js"></script>
 </body>
 </html>
